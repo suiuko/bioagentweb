@@ -50,3 +50,9 @@ Manuscript Tables II–III distinguish:
 Analyzer, Planner, and Monitor describe functional responsibilities. They do not assert separate deployed services. Human teaching and corrective interventions belong to learning; policy updates happen offline and candidates require validation before reuse. The page does not claim measured teaching-cost savings, unrestricted generalization, or online policy training during evaluation.
 
 Project Resources shows **Code Repository — Coming soon** without a code-repository link. The Website Source entry is removed. The navigation's code entry points to Project Resources. Repository access settings are unchanged.
+
+## Interactive supplement
+
+The [handoff replay](https://suiuko.github.io/bioagentweb/#agent-trace) is a scripted illustration of two media-review tasks. It runs entirely in the browser. The examples do not consume private traces or call a model. The paper's evaluation and trial counts are unchanged.
+
+Run `python3 scripts/check_replay.py` after updating the film, chapters or captions. This verifies the 200-second offset between the teaching clip and the overview, both endpoints of every corresponding cue, and the replay's chapter links. Use `node --check assets/trace.js` to check the player syntax.
