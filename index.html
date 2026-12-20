@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="assets/site.css?v=112b2cecc1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="assets/trace.css?v=9d1a2ec0857c">
-<script src="assets/trace.js?v=f42a4e0ea657" defer></script>
+<link rel="stylesheet" href="assets/trace.css?v=861d9d834e42">
+<script src="assets/trace.js?v=0a39d5217264" defer></script>
 </head>
 <body>
 
@@ -135,51 +135,48 @@
 </div></section>
 <section id="agent-trace" class="content-section trace-section" aria-labelledby="trace-heading">
 <div class="section-inner">
-  <div class="eyebrow"><span>02A</span><i></i>INTERACTIVE SUPPLEMENT</div>
-  <h2 id="trace-heading">Follow an agent handoff</h2>
-  <p class="section-description">Explore how a coordinator could split a media review across specialists, collect their findings and add a final check when two sources need to agree.</p>
+  <div class="eyebrow"><span>02A</span><i></i>RECORDED AGENT RUNS</div>
+  <h2 id="trace-heading">How BioAgent builds a team</h2>
+  <p class="section-description">Two requests, the same six records. Watch the lead agent choose its specialists, run independent checks in parallel and pass both reports to a reviewer.</p>
   <div class="trace-shell">
     <div class="trace-head">
-      <div class="trace-switch" role="group" aria-label="Choose a review task">
-        <button type="button" aria-pressed="true" data-review="clip">Match a clip</button>
-        <button type="button" aria-pressed="false" data-review="film">Index the film</button>
+      <div class="trace-switch" role="group" aria-label="Choose a recorded task">
+        <button type="button" aria-pressed="true" data-review="team">Cross-check records</button>
+        <button type="button" aria-pressed="false" data-review="single">Find the longest gap</button>
       </div>
-      <span class="trace-label">Illustrative replay</span>
+      <span class="trace-label">Recorded · GPT-5.4 mini</span>
     </div>
+    <div class="trace-brief"><p id="trace-objective"></p><div id="trace-stats"></div></div>
     <div class="trace-body">
-      <div class="trace-graph" aria-label="Agent assignments and replies" role="group">
-        <div class="trace-map">
-          <div class="trace-node trace-parent" data-node="main">
-            <span class="trace-kind">Main agent</span><strong>Coordinator</strong><span class="trace-state"></span>
-          </div>
-          <svg aria-hidden="true" class="trace-wires" viewBox="0 0 100 300" preserveAspectRatio="none"></svg>
-          <div class="trace-workers"></div>
+      <div class="trace-stage">
+        <div class="trace-graph" role="group" aria-label="Agent states and message paths">
+          <svg class="trace-wires" aria-hidden="true"><defs>
+            <marker id="agent-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#67e8f9"/></marker>
+          </defs><g></g></svg>
+          <div id="trace-nodes"></div>
+        </div>
+        <div class="trace-inspector">
+          <div class="trace-message-head"><span id="trace-route"></span><time id="trace-time"></time></div>
+          <p class="trace-message" role="status"></p>
+          <details class="trace-original" hidden><summary>Original message · <span lang="zh">中文原文</span></summary><p lang="zh"></p></details>
         </div>
       </div>
       <div class="trace-detail">
-        <p class="trace-kicker">Event history</p>
-        <ol class="trace-history" aria-label="Select an event to inspect it"></ol>
-        <p class="trace-message" role="status"></p>
+        <p class="trace-kicker">Interaction log <span class="trace-count"></span></p>
+        <ol class="trace-history" aria-label="Select an interaction"></ol>
       </div>
     </div>
+    <div id="trace-timing" aria-label="Recorded work intervals" role="group"></div>
     <div class="trace-controls">
       <button type="button" data-action="play">Play</button>
       <button type="button" data-action="back" aria-label="Previous event">←</button>
       <input type="range" min="1" value="1" aria-label="Replay event">
       <button type="button" data-action="next" aria-label="Next event">→</button>
-      <span class="trace-count"></span>
+      <select aria-label="Playback timing"><option value="guided">Step by step</option><option value="recorded">Recorded timing</option></select>
     </div>
   </div>
-  <p class="fine-print">The handoffs are scripted for this interactive example. The timestamps come from the published videos and captions. This replay is separate from the robot trials reported in the paper.</p>
-  <div class="trace-source">
-    <div>
-      <p class="trace-kicker">Source timeline</p>
-      <h3 class="trace-source-title">Teaching clip · 24 seconds</h3>
-    </div>
-    <div class="trace-track" role="group" aria-label="Jump to source video"></div>
-    <a class="text-link" href="#human">View clip <span aria-hidden="true">↗</span></a>
-  </div>
-  <noscript><p>The interactive replay requires JavaScript. <a href="#demo">Watch the original demonstration.</a></p></noscript>
+  <p class="fine-print" id="trace-note"></p>
+  <noscript>This interactive replay requires JavaScript. <a href="assets/agent-runs.json">Read the recorded events</a>.</noscript>
 </div>
 </section>
 <section id="demo" class="content-section " aria-labelledby="demo-heading"><div class="section-inner">

@@ -50,10 +50,33 @@ def main():
     start, end = (t * 1000 for t in page.starts[3:5])
     excerpt = [(a, b) for a, b in overview if start <= a < end]
     assert [(a + start, b + start) for a, b in clip] == excerpt
-    script = (ROOT / 'assets' / 'trace.js').read_text()
-    marks = json.loads(re.search(r'marks: (\[[^\]]+\])', script).group(1))
-    assert [round(t * 1000) for t in marks] == [a for a, _ in excerpt]
-    print('Checked anchors, local media, 6 chapters, 32 overview cues and all 4 clip intervals.')
+    data = json.loads((ROOT / 'assets/agent-runs.json').read_text())
+    for key, size, elapsed in [('team', 15, 11882), ('single', 7, 6560)]:
+        log = data[key]['events']
+        assert [e['seq'] for e in log] == list(range(1, size + 1))
+        assert [e['ms'] for e in log] == sorted(e['ms'] for e in log)
+        assert log[0]['ms'] == 0 and log[-1]['ms'] == elapsed
+        deps, replies, received = {}, set(), set()
+        for e in log:
+            kind, job = e['kind'], e['job']
+            assert set(e) <= {'seq','ms','kind','job','source','after','summary','title','recorded_message_zh','record_numbers'}
+            if kind == 'assign':
+                assert job not in deps and set(e['after']) <= deps.keys()
+                deps[job] = e['after']
+            elif kind == 'handoff':
+                assert e['source'] in replies and e['source'] in deps[job]
+                upstream = next(x for x in log if x['job'] == e['source'] and x['kind'] == 'reply')
+                assert e['recorded_message_zh'] == upstream['recorded_message_zh']
+                received.add((e['source'], job))
+            elif kind == 'start':
+                assert all((source, job) in received for source in deps[job])
+            elif kind == 'reply':
+                assert job in deps
+                replies.add(job)
+            elif kind in {'merge','done'}:
+                assert replies == set(data[key]['agents'])
+        assert len(received) == (2 if key == 'team' else 0)
+    print('Checked video sources, 15 team events, both dependencies and 7 single-agent events.')
 
 
 if __name__ == '__main__':

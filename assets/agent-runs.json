@@ -1,0 +1,251 @@
+{
+  "model": "gpt-5.4-mini",
+  "input": "Six synthetic, read-only event records. These reviews are separate from the paper’s robot trials.",
+  "team": {
+    "task": "Check status and timing independently, then have a third reviewer compare both reports with role changes.",
+    "agents": {
+      "a1": "Status check",
+      "a2": "Timing check",
+      "a3": "Joint review"
+    },
+    "events": [
+      {
+        "seq": 1,
+        "ms": 0,
+        "job": "main",
+        "kind": "begin",
+        "title": "Review requested",
+        "summary": "The lead receives six anonymized records. Each contains a role number, status and relative timestamp."
+      },
+      {
+        "seq": 2,
+        "ms": 2837,
+        "job": "main",
+        "kind": "plan",
+        "title": "Plan the team",
+        "summary": "The lead splits the request into two independent checks and a third review that needs both reports.",
+        "recorded_message_zh": "两位专员分别核对状态与间隔，第三位综合检查角色交接并汇总。"
+      },
+      {
+        "seq": 3,
+        "ms": 2838,
+        "job": "a1",
+        "kind": "assign",
+        "after": [],
+        "title": "Create status agent",
+        "summary": "The first agent will check the status of each event and cite missing or inconsistent entries.",
+        "recorded_message_zh": "独立核对事件1-6的状态标记是否缺失或不一致，指出具体事件号"
+      },
+      {
+        "seq": 4,
+        "ms": 2838,
+        "job": "a2",
+        "kind": "assign",
+        "after": [],
+        "title": "Create timing agent",
+        "summary": "The second agent will compare consecutive timestamps and identify unusual gaps.",
+        "recorded_message_zh": "独立核对事件1-6的时间间隔是否异常，并标出相关事件号"
+      },
+      {
+        "seq": 5,
+        "ms": 2838,
+        "job": "a3",
+        "kind": "assign",
+        "after": [
+          "a1",
+          "a2"
+        ],
+        "title": "Create handoff reviewer",
+        "summary": "The third agent must wait for the status and timing reports before comparing them with role changes.",
+        "recorded_message_zh": "综合甲乙结论，核对角色交接是否与状态和时间信息一致，给出摘要"
+      },
+      {
+        "seq": 6,
+        "ms": 2838,
+        "job": "a1",
+        "kind": "start",
+        "title": "Status check starts",
+        "summary": "The status agent starts its own model request. The handoff reviewer is waiting for both reports."
+      },
+      {
+        "seq": 7,
+        "ms": 2838,
+        "job": "a2",
+        "kind": "start",
+        "title": "Timing check starts",
+        "summary": "Both checks are now running in parallel on the same records."
+      },
+      {
+        "seq": 8,
+        "ms": 5868,
+        "job": "a1",
+        "kind": "reply",
+        "title": "Status report returns",
+        "summary": "Record 4 is marked missing and record 5 uncertain. The other status entries are consistent.",
+        "recorded_message_zh": "事件4状态标记缺失，事件5为不确定；其余状态一致。时间间隔整体为1000ms、1000ms、1000ms、6000ms、1000ms，存在一次明显拉长但无状态冲突。角色1→2→3→2→3→4交替，交接连续但事件4重复角色2，需结合上下文核对。",
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 9,
+        "ms": 6039,
+        "job": "a2",
+        "kind": "reply",
+        "title": "Timing report returns",
+        "summary": "The interval from record 4 to 5 is six seconds. Each other interval is one second. A change of role alone cannot establish communication.",
+        "recorded_message_zh": "时间间隔看，1-4间隔均为1000ms，4-5间隔为6000ms，5-6间隔为1000ms；状态上事件4为missing、事件5为uncertain。角色从1到4有变化，但仅能说明交接发生，不能证明沟通或异常。",
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 10,
+        "ms": 6039,
+        "job": "a3",
+        "kind": "handoff",
+        "source": "a1",
+        "title": "Forward status report",
+        "summary": "The lead routes the first report to the reviewer. It identifies records 4 and 5 as the entries to examine.",
+        "recorded_message_zh": "事件4状态标记缺失，事件5为不确定；其余状态一致。时间间隔整体为1000ms、1000ms、1000ms、6000ms、1000ms，存在一次明显拉长但无状态冲突。角色1→2→3→2→3→4交替，交接连续但事件4重复角色2，需结合上下文核对。"
+      },
+      {
+        "seq": 11,
+        "ms": 6039,
+        "job": "a3",
+        "kind": "handoff",
+        "source": "a2",
+        "title": "Forward timing report",
+        "summary": "The reviewer receives the six-second gap and the one-second intervals on either side. Both inputs are available.",
+        "recorded_message_zh": "时间间隔看，1-4间隔均为1000ms，4-5间隔为6000ms，5-6间隔为1000ms；状态上事件4为missing、事件5为uncertain。角色从1到4有变化，但仅能说明交接发生，不能证明沟通或异常。"
+      },
+      {
+        "seq": 12,
+        "ms": 6039,
+        "job": "a3",
+        "kind": "start",
+        "title": "Joint review starts",
+        "summary": "The reviewer now checks both reports against the sequence of anonymous roles."
+      },
+      {
+        "seq": 13,
+        "ms": 8750,
+        "job": "a3",
+        "kind": "reply",
+        "title": "Review returns",
+        "summary": "The two reports agree on records 4 and 5. Role 2 reappears at record 4, and the data do not establish a cause.",
+        "recorded_message_zh": "角色交接与时间序列基本一致：1→2→3→2→3→4连续变化，且仅事件4为missing、事件5为uncertain；间隔在1-4均为1000ms，4-5拉长到6000ms，未见明确状态冲突，但事件4重复角色2需保留不确定性。",
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "seq": 14,
+        "ms": 8750,
+        "job": "main",
+        "kind": "merge",
+        "title": "Merge three reports",
+        "summary": "The lead collects the two specialist reports and the joint review, then requests a final synthesis."
+      },
+      {
+        "seq": 15,
+        "ms": 11882,
+        "job": "main",
+        "kind": "done",
+        "title": "Final summary",
+        "summary": "Records 4 and 5 bracket a six-second gap. One is marked missing and the next uncertain. The repeated role at record 4 warrants a closer look.",
+        "recorded_message_zh": "状态标记仅事件4缺失、事件5不确定，其余一致；时间间隔1-4均1000ms，4-5拉长至6000ms，5-6回到1000ms。角色1→2→3→2→3→4连续变化，但事件4重复角色2，交接需保留不确定性。[1-6]",
+        "record_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "source": "Elapsed times come from the millisecond event journal."
+  },
+  "single": {
+    "task": "Find the longest interval between adjacent records and cite the two record numbers.",
+    "agents": {
+      "a1": "Timing check"
+    },
+    "events": [
+      {
+        "seq": 1,
+        "ms": 0,
+        "job": "main",
+        "kind": "begin",
+        "title": "Review requested",
+        "summary": "The lead receives the same six records with a narrower question about elapsed time."
+      },
+      {
+        "seq": 2,
+        "ms": 2500,
+        "job": "main",
+        "kind": "plan",
+        "title": "Plan the review",
+        "summary": "The lead selects one specialist to check the timestamps."
+      },
+      {
+        "seq": 3,
+        "ms": 2500,
+        "job": "a1",
+        "kind": "assign",
+        "title": "Create timing agent",
+        "summary": "The lead assigns the timing review to a single agent.",
+        "after": []
+      },
+      {
+        "seq": 4,
+        "ms": 2500,
+        "job": "a1",
+        "kind": "start",
+        "title": "Timing check starts",
+        "summary": "The timing agent compares adjacent event times."
+      },
+      {
+        "seq": 5,
+        "ms": 4500,
+        "job": "a1",
+        "kind": "reply",
+        "title": "Timing report returns",
+        "summary": "The timing agent returns two references to the lead, records 4 and 5."
+      },
+      {
+        "seq": 6,
+        "ms": 4500,
+        "job": "main",
+        "kind": "merge",
+        "title": "Merge the report",
+        "summary": "The lead consolidates the timing result and the cited records."
+      },
+      {
+        "seq": 7,
+        "ms": 6560,
+        "job": "main",
+        "kind": "done",
+        "title": "Final summary",
+        "summary": "The longest gap is six seconds, between records 4 and 5. Their status flags are missing and uncertain, respectively."
+      }
+    ],
+    "source": "Intermediate times are rounded to 0.1 s in the recorded interface. The run total is shown to 0.01 s."
+  }
+}
