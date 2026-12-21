@@ -2,6 +2,13 @@
 (() => {
   'use strict';
   const root = document.getElementById('agent-trace');
+  const paper = document.getElementById('paper-viewer');
+  const paperOrigin = new URL(paper.src).origin;
+  window.addEventListener('message',e=>{
+    if(e.source!==paper.contentWindow||e.origin!==paperOrigin||e.data?.type!=='bioagent:paper-height')return;
+    const height=e.data.height;
+    if(Number.isInteger(height)&&height>=250&&height<4400)paper.style.height=height+'px';
+  });
   const find = selector => root.querySelector(selector);
   const buttons = [...root.querySelectorAll('[data-review]')];
   const play = find('[data-action="play"]');
@@ -181,7 +188,7 @@
     find('#trace-objective').textContent=run.task;
     const count=Object.keys(run.agents).length;
     find('#trace-stats').textContent=count+' specialist'+(count>1?'s':'')+'  ·  '+run.events.length+' events  ·  '+stamp(run.events.at(-1));
-    find('#trace-note').replaceChildren('Recorded model calls on six synthetic records, separate from the paper’s robot trials. Labels and messages are condensed in English. '+run.source+' Step-by-step playback separates simultaneous events. ');
+    find('#trace-note').replaceChildren('GPT-5.4 mini reviews six synthetic records. Select an event to see a concise English summary and the original model message. '+run.source+' Step-by-step playback separates simultaneous events. ');
     const link=make('a','','View public trace ↗');
     link.href='assets/agent-runs.json';
     link.target='_blank';
@@ -260,6 +267,6 @@
   }
   init().catch(()=>{
     find('.trace-shell').hidden=true;
-    find('#trace-note').textContent='The recorded events could not be loaded. Reload the page to try again.';
+    find('#trace-note').textContent='Reload the page to reconnect the event log.';
   });
 })();

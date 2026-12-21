@@ -1,5 +1,7 @@
 """Check the public supplement against the published edit and subtitle tracks."""
 from html.parser import HTMLParser
+from hashlib import sha256
+from urllib.parse import parse_qs, urlsplit
 import json
 from pathlib import Path
 import re
@@ -13,9 +15,13 @@ class ProjectPage(HTMLParser):
         self.ids = []
         self.targets = []
         self.starts = []
+        self.paper_url = None
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if values.get('id') == 'paper-viewer':
+            assert tag == 'iframe'
+            self.paper_url = urlsplit(values['src'])
         if 'id' in values:
             self.ids.append(values['id'])
         if values.get('href', '').startswith('#'):
@@ -23,7 +29,9 @@ class ProjectPage(HTMLParser):
         if 'data-seek' in values and 'chapter' in values.get('class', '').split():
             self.starts.append(float(values['data-seek']))
         for key in ('href', 'src', 'poster'):
-            link = values.get(key, '').split('?')[0]
+            link, _, query = values.get(key, '').partition('?')
+            if link in ('assets/trace.js', 'assets/trace.css'):
+                assert parse_qs(query)['v'] == [sha256((ROOT / link).read_bytes()).hexdigest()[:12]]
             if link.startswith('assets/'):
                 assert (ROOT / link).is_file(), link
 
@@ -43,6 +51,11 @@ def main():
     page.feed((ROOT / 'index.html').read_text())
     assert len(set(page.ids)) == len(page.ids)
     assert not set(page.targets) - set(page.ids), set(page.targets) - set(page.ids)
+    assert page.paper_url and page.paper_url.scheme == 'https'
+    assert page.paper_url.netloc == 'suiuko.github.io'
+    assert page.paper_url.path == '/BioAgent_worldweb/tasks/'
+    params = parse_qs(page.paper_url.query)
+    assert params['embed'] == ['paper'] and params['lang'] == ['en']
     assert page.starts == [0, 12, 44, 200, 224, 271.4]
     overview, clip = track('bioagent-overview'), track('skill-acquisition')
     assert len(overview) == 32 and overview[-1][1] == 298638

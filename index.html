@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="assets/site.css?v=112b2cecc1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="assets/trace.css?v=4502739a1267">
-<script src="assets/trace.js?v=0a39d5217264" defer></script>
+<link rel="stylesheet" href="assets/trace.css?v=f8a0a817e585">
+<script src="assets/trace.js?v=39372f903032" defer></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
     <div style="display: flex; align-items: center; gap: 6px;" class="nav-links">
       <a href="#demo" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; color: #aeb8c8; font-size: 14px; font-weight: 500;">Demo</a>
       <a href="#architecture" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; color: #aeb8c8; font-size: 14px; font-weight: 500;">Architecture</a>
-      <a href="#agent-trace" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; color: #aeb8c8; font-size: 14px; font-weight: 500;">Replay</a>
+      <a href="#agent-trace" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; color: #aeb8c8; font-size: 14px; font-weight: 500;">Workflow</a>
       <a href="#skills" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; color: #aeb8c8; font-size: 14px; font-weight: 500;">Skills</a>
       <a href="#results" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; color: #aeb8c8; font-size: 14px; font-weight: 500;">Results</a>
       <a href="#docs" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; color: #aeb8c8; font-size: 14px; font-weight: 500;">Resources</a>
@@ -135,14 +135,19 @@
 </div></section>
 <section id="agent-trace" class="content-section trace-section" aria-labelledby="trace-heading">
 <div class="section-inner">
-  <div class="eyebrow"><span>02A</span><i></i>RECORDED AGENT RUNS</div>
-  <h2 id="trace-heading">How BioAgent builds a team</h2>
-  <p class="section-description">Two requests, the same six records. Watch the lead agent choose its specialists, run independent checks in parallel and pass both reports to a reviewer.</p>
+  <div class="eyebrow"><span>02A</span><i></i>INSIDE BIOAGENT</div>
+  <h2 id="trace-heading">How BioAgent learns and reuses a skill</h2>
+  <p class="section-description">Follow a single task through the team. Select a role to see what it receives, how it makes a decision and what it passes on. Switch to the second pass to see how the planner uses the newly learned skill.</p>
+  <iframe id="paper-viewer" loading="lazy" src="https://suiuko.github.io/BioAgent_worldweb/tasks/?embed=paper&amp;lang=en&amp;v=9a4cb06" title="How BioAgent acquires and reuses a skill" allow="fullscreen"></iframe>
   <div class="trace-world">
-    <span><strong>Give the team a task in the 3D lab</strong><small>Set a goal for two empty virtual trays. Follow the lead’s assignments, each movement and the final state check.</small></span>
-    <div class="trace-world-links"><a href="https://suiuko.github.io/BioAgent_worldweb/tasks/" target="_blank" rel="noopener">Run a task ↗</a>
+    <span><strong>Explore the workflow</strong><small>Open the full case or give the team a new task in the 3D simulator.</small></span>
+    <div class="trace-world-links"><a href="https://suiuko.github.io/BioAgent_worldweb/tasks/" target="_blank" rel="noopener">Full walkthrough ↗</a>
+      <a href="https://suiuko.github.io/BioAgent_worldweb/tasks/?view=lab" target="_blank" rel="noopener">3D task lab ↗</a>
       <a href="https://suiuko.github.io/BioAgent_worldweb/replay/" target="_blank" rel="noopener">Review records ↗</a></div>
   </div>
+  <details class="trace-archive">
+  <summary>Explore two recorded GPT-5.4 mini reviews</summary>
+  <p>Watch how two requests over the same six records lead to different teams, timing and handoffs.</p>
   <div class="trace-shell">
     <div class="trace-head">
       <div class="trace-switch" role="group" aria-label="Choose a recorded task">
@@ -182,6 +187,7 @@
   </div>
   <p class="fine-print" id="trace-note"></p>
   <noscript>This interactive replay requires JavaScript. <a href="assets/agent-runs.json">Read the recorded events</a>.</noscript>
+  </details>
 </div>
 </section>
 <section id="demo" class="content-section " aria-labelledby="demo-heading"><div class="section-inner">

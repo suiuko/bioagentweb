@@ -51,6 +51,10 @@ Analyzer, Planner, and Monitor describe functional responsibilities. They do not
 
 Project Resources shows **Code Repository — Coming soon** without a code-repository link. The Website Source entry is removed. The navigation's code entry points to Project Resources. Repository access settings are unchanged.
 
+## Paper walkthrough
+
+The team section embeds the BioAgent-World walkthrough in a dark theme. It pairs one requirement with the existing teaching film and identifies each role's input, decision and handoff. The first encounter and a second pass with a populated skill library illustrate the paper’s method. The recorded event reviews remain in the expandable section below.
+
 ## Recorded model reviews
 
 The [interactive trace](https://suiuko.github.io/bioagentweb/#agent-trace) replays two GPT-5.4 mini reviews of six synthetic event records. The team trace is a projection of an 11.882-second journal, including the original event order, offsets and dependency edges. The shorter run was transcribed from the displayed event history. Its intermediate times have 0.1-second resolution and the end time has 0.01-second resolution. Role labels and English summaries are editorial. The public JSON includes the original Chinese assignments, handoffs and report text for the team run. Each timing bar connects a recorded specialist start to its reply. The site never calls a model.

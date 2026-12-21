@@ -132,3 +132,12 @@
 .trace-world-links a:hover{text-decoration:underline}
 .trace-world:hover,.trace-world:focus-visible{border-color:var(--ice)}
 @media(max-width:880px){.trace-world{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}}
+
+#paper-viewer{display:block;width:100%;height:830px;border:0;margin:0 0 18px;background:#05070a;color-scheme:normal}
+.trace-archive{margin-top:16px;border-top:1px solid var(--line)}
+.trace-archive>summary{color:#d6e4f1;padding:16px 3px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:15px;font-weight:600;list-style:none}
+.trace-archive>summary:after{content:'+';font:22px var(--heading);color:#67e8f9}
+.trace-archive[open]>summary:after{content:'−'}
+.trace-archive>p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 16px}
+.trace-world-links a{white-space:nowrap}
+@media(max-width:760px){#paper-viewer{height:1160px}.trace-archive>summary{font-size:14px}}
